@@ -2127,3 +2127,79 @@ textarea.form-control { resize: vertical; min-height: 120px; }
   .booking-form { padding: 20px; }
   .modal-title { font-size: 18px; }
 }
+/* =========================================
+   REVIEWS PAGE
+   ========================================= */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+.review-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+}
+.review-card:hover {
+  transform: translateY(-5px);
+}
+.review-stars {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 15px;
+}
+.review-stars svg {
+  width: 20px;
+  height: 20px;
+}
+.review-text {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--gray-dark);
+  margin-bottom: 20px;
+  font-style: italic;
+}
+.review-author {
+  font-weight: 600;
+  color: var(--secondary);
+  font-size: 1.1rem;
+}
+.review-service {
+  font-size: 0.9rem;
+  color: var(--gray);
+  margin-top: 5px;
+}
+
+.review-form-container {
+  background: #fff;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Star Rating Input */
+.star-rating-input {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+.star-rating-input input {
+  display: none;
+}
+.star-rating-input label {
+  color: #ccc;
+  font-size: 30px;
+  padding: 0 5px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.star-rating-input input:checked ~ label,
+.star-rating-input label:hover,
+.star-rating-input label:hover ~ label {
+  color: #FFC107;
+}

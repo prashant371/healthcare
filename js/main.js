@@ -583,5 +583,61 @@ document.addEventListener('DOMContentLoaded', function () {
     observer.observe(el);
   });
 
-});
 
+  // =============================================
+  // REVIEW SUBMISSION FORM (reviews.html)
+  // =============================================
+  const reviewForm = document.getElementById('reviewSubmitForm');
+  const reviewSubmitBtn = document.getElementById('reviewSubmitBtn');
+  
+  if (reviewForm && reviewSubmitBtn) {
+    reviewSubmitBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      
+      const errName = document.getElementById('err_r_name');
+      const errService = document.getElementById('err_r_service');
+      const errRating = document.getElementById('err_r_rating');
+      const errMessage = document.getElementById('err_r_message');
+      
+      errName.textContent = ''; errService.textContent = ''; errRating.textContent = ''; errMessage.textContent = '';
+      
+      let valid = true;
+      const name = document.getElementById('r_name').value.trim();
+      const service = document.getElementById('r_service').value;
+      const message = document.getElementById('r_message').value.trim();
+      const ratingInput = document.querySelector('input[name="rating"]:checked');
+      
+      if (!name) { errName.textContent = 'Please enter your name.'; valid = false; }
+      if (!service) { errService.textContent = 'Please select a service.'; valid = false; }
+      if (!ratingInput) { errRating.textContent = 'Please select a star rating.'; valid = false; }
+      if (!message) { errMessage.textContent = 'Please write your review.'; valid = false; }
+      
+      if (!valid) return;
+      
+      reviewSubmitBtn.disabled = true;
+      reviewSubmitBtn.innerHTML = 'Submitting...';
+      
+      const formData = new URLSearchParams();
+      formData.append('form-name', 'review');
+      formData.append('name', name);
+      formData.append('service', service);
+      formData.append('rating', ratingInput.value);
+      formData.append('message', message);
+      
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: formData.toString()
+      })
+      .then(() => {
+        reviewForm.style.display = 'none';
+        document.getElementById('reviewSuccess').style.display = 'block';
+      })
+      .catch(err => {
+        reviewSubmitBtn.disabled = false;
+        reviewSubmitBtn.innerHTML = 'Error. Try Again';
+        console.error('Review Form Error:', err);
+      });
+    });
+  }
+});
