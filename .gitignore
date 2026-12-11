@@ -1,0 +1,23 @@
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+*.jks
+*.keystore
+
+# Java / Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+application-local.yml
+application-prod.yml
+
+# OS
+.DS_Store
+Thumbs.db
