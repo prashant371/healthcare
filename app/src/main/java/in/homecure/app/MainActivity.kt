@@ -227,8 +227,10 @@ private fun BookingScreen(service: HomeService?, address: String, onAddress: (St
 @Composable
 private fun ConfirmationScreen(message: String, onBookings: () -> Unit, onHome: () -> Unit) {
     Spacer(Modifier.height(20.dp))
-    Surface(shape = CircleShape, color = Mint, modifier = Modifier.size(76.dp).align(Alignment.CenterHorizontally)) {
-        Box(contentAlignment = Alignment.Center) { Text("✓", color = Teal, fontSize = 38.sp, fontWeight = FontWeight.Bold) }
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        Surface(shape = CircleShape, color = Mint, modifier = Modifier.size(76.dp)) {
+            Box(contentAlignment = Alignment.Center) { Text("✓", color = Teal, fontSize = 38.sp, fontWeight = FontWeight.Bold) }
+        }
     }
     Text("Request saved", color = Ink, fontSize = 25.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
     Text(message, color = Muted, fontSize = 14.sp, lineHeight = 21.sp, textAlign = TextAlign.Center)
